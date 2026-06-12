@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-canvas text-ink-900 font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "ss01";
+  }
+  /* Tabular numerals make stat numbers and tables line up cleanly */
+  .nums {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+}
+
+@layer components {
+  .label-meta {
+    @apply text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-400;
+  }
+  .card {
+    @apply rounded-2xl border border-hairline bg-surface shadow-card;
+  }
+  .focus-accent {
+    @apply outline-none ring-accent/40 focus-visible:ring-2;
+  }
+}
+
+/* Recharts: keep everything inside the card, remove the default focus outline */
+.recharts-wrapper,
+.recharts-surface {
+  outline: none !important;
+}
+.recharts-default-tooltip {
+  border-radius: 0.75rem !important;
+  border: 1px solid #e7eaef !important;
+  box-shadow: 0 8px 24px rgba(11, 23, 51, 0.1) !important;
+  padding: 10px 12px !important;
+}
+
+/* Shimmer skeleton */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #eceef2;
+}
+.skeleton::after {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer 1.6s infinite;
+  content: "";
+}
+
+/* Thin, restrained scrollbars for the drawer */
+.thin-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: #d8dce3;
+  border-radius: 8px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
